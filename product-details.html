@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sandalwood Luxury Soap – Shyama Beauty</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Shyama Beauty</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<!-- ================= LUXURY PRODUCT ================= -->
+
+<section class="lux-product">
+
+  <!-- IMAGE -->
+  <div class="lux-image">
+    <img src="https://i.ibb.co/NdnqmQDj/2.png" alt="Sandalwood Soap">
+  </div>
+
+  <!-- INFO -->
+  <div class="lux-info">
+
+    <span class="lux-badge">Ayurvedic Luxury</span>
+
+    <h2>Sandalwood Ayurvedic Soap</h2>
+
+    <div class="lux-rating">
+      ★★★★★ <span>(128 Reviews)</span>
+    </div>
+
+    <p class="lux-desc">
+      Crafted with pure sandalwood extract and time-honoured Ayurvedic herbs,
+      this luxury soap deeply cleanses while calming and restoring your skin’s
+      natural glow.
+    </p>
+
+    <!-- VARIANT -->
+    <label>Size</label>
+    <select id="variant">
+      <option value="80">100g – ₹80</option>
+      <option value="110">150g – ₹110</option>
+    </select>
+
+    <!-- PRICE -->
+    <p class="lux-price">₹<span id="price">80</span></p>
+<!-- QUANTITY SELECTOR -->
+<div class="lux-qty">
+  <button type="button" onclick="changeQty(-1)">−</button>
+  <span id="qty">1</span>
+  <button type="button" onclick="changeQty(1)">+</button>
+</div>
+
+    <!-- ACTIONS -->
+    <div class="lux-actions">
+      <a id="waBtn" class="btn gold full">Buy on WhatsApp</a>
+    </div>
+
+    <!-- TRUST -->
+    <div class="lux-trust">
+      🌿 100% Herbal &nbsp; | &nbsp; 🇮🇳 Made in India &nbsp; | &nbsp; ❌ No Chemicals
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= DETAILS ================= -->
+
+<section class="lux-section">
+  <h3>Key Ingredients</h3>
+  <p>Sandalwood Oil, Coconut Oil, Castor Oil, Glycerin, Herbal Extracts</p>
+</section>
+
+<section class="lux-section dark">
+  <h3>Why You’ll Love It</h3>
+  <ul>
+    <li>✔ Deep cleansing without dryness</li>
+    <li>✔ Long-lasting natural fragrance</li>
+    <li>✔ Gentle on sensitive skin</li>
+    <li>✔ Free from parabens & sulphates</li>
+  </ul>
+</section>
+
+<section class="lux-section">
+  <h3>How to Use</h3>
+  <ol>
+    <li>Wet skin with water</li>
+    <li>Massage soap gently</li>
+    <li>Rinse thoroughly</li>
+  </ol>
+</section>
+
+<section class="lux-section dark">
+  <h3>Customer Reviews</h3>
+  <p>⭐️⭐️⭐️⭐️⭐️ “Smells divine!” – Neha</p>
+  <p>⭐️⭐️⭐️⭐️⭐️ “Very gentle and premium.” – Rahul</p>
+</section>
+
+<!-- ================= STICKY BUY ================= -->
+
+<div class="lux-sticky">
+  <span>₹<span id="stickyPrice">80</span></span>
+  <a id="waSticky" class="btn gold">BUY NOW</a>
+</div>
+
+<footer>
+  Shyama Beauty © 2025
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+  /* ELEMENTS */
+  const variant = document.getElementById("variant");
+  const priceEl = document.getElementById("price");
+  const stickyPrice = document.getElementById("stickyPrice");
+  const waBtn = document.getElementById("waBtn");
+  const waSticky = document.getElementById("waSticky");
+  const qtyEl = document.getElementById("qty");
+  
+  /* STATE */
+  let qty = 1;
+  
+  /* UPDATE PRICE + WHATSAPP */
+  function updateOrder(){
+    const unitPrice = parseInt(variant.value);
+    const total = unitPrice * qty;
+  
+    priceEl.innerText = total;
+    stickyPrice.innerText = total;
+  
+    const msg =
+  `Order Details:
+  Product: Sandalwood Ayurvedic Soap
+  Quantity: ${qty}
+  Total: ₹${total}`;
+  
+    const link =
+      "https://wa.me/916356095897?text=" + encodeURIComponent(msg);
+  
+    waBtn.href = link;
+    waSticky.href = link;
+  }
+  
+  /* QUANTITY CHANGE */
+  function changeQty(val){
+    qty += val;
+    if(qty < 1) qty = 1;
+    qtyEl.innerText = qty;
+    updateOrder();
+  }
+  
+  /* EVENTS */
+  variant.addEventListener("change", updateOrder);
+  
+  /* INIT */
+  updateOrder();
+  </script>
+  
+
+</body>
+</html>

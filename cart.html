@@ -1,0 +1,63 @@
+<h2>Your Cart</h2>
+<div id="cartList"></div>
+
+<button onclick="checkoutWA()" class="btn gold">Order on WhatsApp</button>
+<button id="rzpBtn" class="btn">Pay Online</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(product){
+  let found = cart.find(i => i.id === product.id);
+  if(found){
+    found.qty += product.qty;
+  }else{
+    cart.push(product);
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge(){
+  let count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById("cartCount").innerText = count;
+}
+
+function openDrawer(){
+  document.getElementById("cartDrawer").classList.add("open");
+  renderCart();
+}
+
+function renderCart(){
+  let box = document.getElementById("cartItems");
+  let html = "";
+  cart.forEach(p=>{
+    html += `
+      <div class="cart-item">
+        <span>${p.name} × ${p.qty}</span>
+        <b>₹${p.price * p.qty}</b>
+      </div>
+    `;
+  });
+  box.innerHTML = html || "Cart is empty";
+}
+updateCartBadge();
+let total = 0;
+let html = "";
+cart.forEach(p=>{
+ total += p.price*p.qty;
+ html += `<p>${p.name} × ${p.qty} = ₹${p.price*p.qty}</p>`;
+});
+document.getElementById("cartList").innerHTML = html;
+
+function checkoutWA(){
+ let msg="Order Details:\n";
+ cart.forEach(p=>{
+  msg+=`${p.name} × ${p.qty}\n`;
+ });
+ msg+=`Total: ₹${total}`;
+ window.location =
+ "https://wa.me/916356095897?text="+encodeURIComponent(msg);
+}
+</script>

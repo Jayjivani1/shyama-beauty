@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Shyama Beauty</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Shyama Beauty</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="checkout.html">Checkout</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ 
+ 
+</section>
+<section class="ayur-banner">
+ <div class="box">
+   <h2>Introducing Ayurvedic Body soap</h2>
+   <p>Infused with • Sandalwood • Neem • Haldi • Aloe Vera •</p>
+   <a href="products.html" ></a>
+ </div>
+ <!-- HOMEPAGE PRODUCTS PREVIEW -->
+<section class="section">
+  <h2>Our Bestselling Soaps</h2>
+
+  <div class="products">
+
+    <div class="product-card">
+      <img src="https://i.ibb.co/NdnqmQDj/2.png">
+      <h3>Sandalwood</h3>
+      <p class="price-tag"></p>
+      <a href="product-details.html?name=sandalwood" class="btn">View</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.ibb.co/rVs2Drv/100-5.png">
+      <h3>Neem</h3>
+      <p class="price-tag"></p>
+      <a href="product-details.html?name=neem" class="btn">View</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.ibb.co/FqWWS1KH/100-11.png"">
+      <h3>Aloe Vera</h3>
+      <p class="price-tag"></p>
+      <a href="product-details.html?name=aloe" class="btn">View</a>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:25px;">
+    <a href="products.html" class="btn">View All Products</a>
+  </div>
+</section>
+</section>
+<section class="ayur-ingredients">
+ 
+  
+</div>
+</section>
+
+
+
+
+<section class="section concerns">
+  <h2>Skin Concerns</h2>
+  <div class="concern-row">
+    <div>Dry Skin</div>
+    <div>Oil Control</div>
+    <div>Anti-Acne</div>
+    <div>Glow</div>
+  </div>
+</section>
+<section class="section">
+  <h2>Shop by Skin Type</h2>
+
+  <div class="skin-filter">
+    <button onclick="filterSkin('all')">All</button>
+    <button onclick="filterSkin('dry')">Dry</button>
+    <button onclick="filterSkin('oily')">Oily</button>
+    <button onclick="filterSkin('acne')">Acne</button>
+  </div>
+
+  <div class="products" id="skinProducts">
+    <div class="product-card dry">
+      <img src="https://i.ibb.co/FqWWS1KH/100-11.png">
+      <h3>Aloe Vera</h3>
+    </div>
+
+    <div class="product-card oily acne">
+      <img src="https://i.ibb.co/rVs2Drv/100-5.png">
+      <h3>Neem</h3>
+    </div>
+
+    <div class="product-card all">
+      <img src="https://i.ibb.co/NdnqmQDj/2.png">
+      <h3>Sandalwood</h3>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>Shop by Concern</h2>
+  <script>
+    function filterSkin(type){
+      document.querySelectorAll('#skinProducts .product-card').forEach(card=>{
+        card.style.display = (type==='all' || card.classList.contains(type)) ? 'block' : 'none';
+      });
+    }
+    </script>    
+  <div class="concern-grid">
+    <div>🌿 Acne Control</div>
+    <div>💧 Dry Skin</div>
+    <div>✨ Glow</div>
+    <div>🧴 Sensitive Skin</div>
+  </div>
+</section>
+<section class="section loyalty">
+  <h2>Shyama Rewards ✨</h2>
+  <p>Earn points on every purchase & redeem for discounts.</p>
+
+  <div class="loyalty-steps">
+    <div>🛍 Shop</div>
+    <div>⭐ Earn Points</div>
+    <div>🎁 Redeem Rewards</div>
+  </div>
+</section>
+<section class="section subscription">
+  <h2>Subscribe & Save 15%</h2>
+  <p>Never run out of your favorite soap.</p>
+
+  <a href="checkout.html" class="btn">Subscribe Monthly</a>
+</section>
+<script>
+  function openSpin(){spin.style.display='flex'}
+  function closeSpin(){spin.style.display='none'}
+  function spin(){
+    let rewards=["10% OFF","₹50 OFF","Free Shipping","20% OFF"];
+    document.getElementById("spinResult").innerText =
+      rewards[Math.floor(Math.random()*rewards.length)];
+  }
+  <a href="https://wa.me/916356095897?text=I%20want%20to%20reorder%20my%20last%20Shyama%20soap"
+   class="wa-chat">
+ 🔁 Reorder on WhatsApp
+</a>
+
+  </script>  
+<!-- TRUST BADGES -->
+<section class="section badges">
+  <div>🌿 100% Herbal</div>
+  <div>🇮🇳 Made in India</div>
+  <div>❌ No Parabens</div>
+  <div>❤️ Cruelty Free</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <h2>Loved by Customers</h2>
+  <div class="testimonial">“Amazing fragrance!” – Priya</div>
+  <div class="testimonial">“My acne reduced with Neem.” – Riya</div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section class="section">
+  <h2>Before & After</h2>
+  <div class="before-after">
+    <img src="https://i.ibb.co/z5rK7bS/before.jpg">
+    <img src="https://i.ibb.co/yVyGLBC/after.jpg">
+  </div>
+</section>
+
+<!-- FEATURED IN -->
+<section class="section">
+ <h2>Featured In</h2>
+ <div class="featured">
+   <div>Femina</div>
+   <div>TOI</div>
+   <div>India Today</div>
+   <div>Healthline</div>
+ </div>
+</section>
+
+<!-- BRAND STORY -->
+<section class="section brand-story">
+  <h2>Our Story</h2>
+  <p>
+                         Shyama Beauty started with one vision:
+                                                                creating pure herbal solutions inspired by Ayurveda.
+  </p>
+</section>
+
+
+
+<button onclick="showPopup()" class="btn" style="margin:20px auto;display:block;">
+  View All Ingredients
+</button>
+
+<!-- OFFER BAR -->
+<section class="offer-bar">
+  Buy 3 get 20% OFF 🎁
+</section>
+
+<!-- MOBILE BAR -->
+<div class="mobile-bar">
+ <a href="products.html">Shop</a>
+ <a href="checkout.html">Cart</a>
+ <a href="https://wa.me/916356095897">WhatsApp</a>
+</div>
+
+<!-- LIVE CHAT BUTTON -->
+<a href="https://wa.me/916356095897" class="wa-chat">
+  💬 Chat
+</a>
+
+<!-- SKIN QUIZ -->
+<div id="quiz" class="quiz-popup">
+  <div class="box">
+   <h3>Skin Quiz</h3>
+   <button onclick="alert('Try Neem Soap')">Oily</button>
+   <button onclick="alert('Try Aloe Vera Soap')">Dry</button>
+   <button onclick="alert('Try Sandalwood')">Normal</button>
+  </div>
+</div>
+
+<button onclick="openQuiz()" class="btn" style="margin:90px auto;display:block;">
+                Skin Quiz
+</button>
+
+<footer>
+ Shyama Beauty © 2025
+</footer>
+<div class="cart-drawer" id="cartDrawer">
+  <h3>Your Cart</h3>
+  <div id="cartItems"></div>
+  <a href="cart.html" class="btn gold full">Checkout</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Products – Shyama Beauty</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Products</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<section class="section">
+
+  <!-- SEARCH + SORT -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+    <input id="search" placeholder="Search products..." oninput="searchProducts()">
+    <select id="sort" onchange="sortProducts()">
+      <option value="">Sort</option>
+      <option value="asc">Low → High</option>
+      <option value="desc">High → Low</option>
+    </select>
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;">
+    <button class="btn" onclick="filterCategory('all')">All</button>
+    <button class="btn" onclick="filterCategory('soap')">Soaps</button>
+    <button class="btn" onclick="filterCategory('bodywash')">Body Wash</button>
+    <button class="btn" onclick="filterCategory('combo')">Combos</button>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products" id="product-list"></div>
+
+</section>
+
+<!-- FLOATING CART -->
+<div class="floating-cart" onclick="openDrawer()">
+  🛒
+  <span id="cartCount">0</span>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <h3>Your Cart</h3>
+  <div id="cartItems">Cart is empty</div>
+  <a href="cart.html" class="btn gold full" style="margin-top:20px;">Checkout</a>
+</div>
+
+<script src="cart.js"></script>
+
+<script>
+const items = [
+ {name:"Sandalwood Soap",price:199,category:"soap",badge:"best",img:"https://i.ibb.co/NdnqmQDj/2.png",link:"products/sandalwood.html"},
+ {name:"Neem Soap",price:149,category:"soap",badge:"new",img:"https://i.ibb.co/rVs2Drv/100-5.png",link:"products/neem.html"},
+ {name:"Aloe Vera Soap",price:159,category:"soap",badge:"",img:"https://i.ibb.co/FqWWS1KH/100-11.png",link:"products/aloe.html"},
+ {name:"Charcoal Soap",price:199,category:"soap",badge:"best",img:"https://i.ibb.co/5x485kyf/100-10.png",link:"products/charcoal.html"},
+ {name:"Rose Soap",price:149,category:"soap",badge:"",img:"https://i.ibb.co/fVR7dXCL/100-2.png",link:"products/rose.html"},
+ {name:"Haldi Chandan Soap",price:179,category:"soap",badge:"",img:"https://i.ibb.co/WWxFPTwx/100-8.png",link:"products/haldi-chandan.html"},
+ {name:"Orange Soap",price:179,category:"soap",badge:"new",img:"https://i.ibb.co/KpDDkRmn/100-3.png",link:"products/orange.html"},
+ {name:"Neem & Tulsi Soap",price:179,category:"soap",badge:"",img:"https://i.ibb.co/Vryt5PZ/100-4.png",link:"products/neem-tulsi.html"},
+ {name:"Manjistha Soap",price:179,category:"soap",badge:"",img:"https://i.ibb.co/C3BbLdpR/100-6.png",link:"products/manjistha.html"},
+ {name:"Lemon Soap",price:179,category:"soap",badge:"",img:"https://i.ibb.co/BVndRSK0/100-7.png",link:"products/lemon.html"},
+
+ {name:"Ayurvedic Body Wash",price:299,category:"bodywash",badge:"new",img:"https://i.ibb.co/5XxBY07D/1920550.png",link:"products/body-wash.html"},
+
+ {name:"Soap + Body Wash Combo",price:449,category:"combo",badge:"best",img:"https://i.ibb.co/5XxBY07D/1920550.png",link:"products/combo-soap-bodywash.html"},
+];
+
+let currentItems = [...items];
+
+function render(list){
+  const g = document.getElementById("product-list");
+  g.innerHTML = "";
+  list.forEach(p=>{
+    g.innerHTML += `
+      <div class="product-card">
+        ${p.badge ? `<span class="badge ${p.badge}">${p.badge==="new"?"New":"Best Seller"}</span>` : ""}
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <a href="${p.link}" class="btn">View</a>
+      </div>
+    `;
+  });
+}
+
+function filterCategory(cat){
+  currentItems = cat==="all" ? [...items] : items.filter(p=>p.category===cat);
+  render(currentItems);
+}
+
+function searchProducts(){
+  let q = document.getElementById("search").value.toLowerCase();
+  render(currentItems.filter(p=>p.name.toLowerCase().includes(q)));
+}
+
+function sortProducts(){
+  let mode = document.getElementById("sort").value;
+  currentItems.sort((a,b)=> mode==="asc" ? a.price-b.price : b.price-a.price);
+  render(currentItems);
+}
+
+render(items);
+</script>
+
+</body>
+</html>

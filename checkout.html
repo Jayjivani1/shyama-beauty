@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout – Shyama Beauty</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Shyama Beauty</h1>
+</header>
+
+<section class="checkout-wrap">
+
+  <div class="checkout-box">
+    <h2>Secure Checkout</h2>
+
+    <label>Name</label>
+    <input id="name" placeholder="Your name">
+
+    <label>Phone</label>
+    <input id="phone" placeholder="WhatsApp number">
+
+    <label>Address</label>
+    <textarea id="address" placeholder="Delivery address"></textarea>
+
+    <label>Payment Method</label>
+    <select id="payment">
+      <option>Cash on Delivery</option>
+      <option>UPI / Online</option>
+    </select>
+
+    <button onclick="placeOrder()" class="btn">
+      Place Order on WhatsApp
+    </button>
+  </div>
+
+</section>
+
+<footer>
+  Shyama Beauty © 2025
+</footer>
+
+<script>
+function placeOrder(){
+  let name = document.getElementById('name').value;
+  let phone = document.getElementById('phone').value;
+  let address = document.getElementById('address').value;
+  let payment = document.getElementById('payment').value;
+
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  if(cart.length === 0){
+    alert("Cart is empty");
+    return;
+  }
+
+  let msg = `New Order 🧴%0A%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0APayment: ${payment}%0A%0AOrder:%0A`;
+
+  cart.forEach(p=>{
+    msg += `• ${p.name} (${p.variant}) x ${p.qty} – ₹${p.price * p.qty}%0A`;
+  });
+
+  window.open(
+    `https://wa.me/916356095897?text=${msg}`,
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
